@@ -4,7 +4,7 @@ import { FallbackImage } from "@/components/common/FallbackImage";
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Banknote, CreditCard, LoaderCircle, LockKeyhole, Truck, Zap } from "lucide-react";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import { useShop, type CustomerDetails } from "@/context/ShopContext";
 import { isValidEmail, isValidPhone, type DeliveryMethod } from "@/lib/commerce";
 import { formatNpr } from "@/data/catalog";
@@ -72,7 +72,7 @@ export function CheckoutPage() {
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (!validate()) {
-      toast.error("Please correct the highlighted checkout fields.");
+      notify.error("Check your details", "Please correct the highlighted fields.");
       document
         .querySelector<HTMLElement>("[role='alert']")
         ?.closest("label")
@@ -81,7 +81,7 @@ export function CheckoutPage() {
       return;
     }
     if (payment === "online") {
-      toast.error("Online payment is not connected. Choose Cash on Delivery for this demo.");
+      notify.error("Online payment unavailable", "Choose Cash on Delivery for this demo.");
       return;
     }
     setSubmitting(true);
@@ -89,9 +89,9 @@ export function CheckoutPage() {
     const order = placeOrder(form, delivery, payment);
     setSubmitting(false);
     if (order) {
-      toast.success("Success", { description: "Order placed successfully" });
+      notify.success("Order placed", "Your mock order has been saved on this device.");
       router.push(`/order-success?order=${order.id}`);
-    } else toast.error("Your cart is empty. Add a product before checkout.");
+    } else notify.error("Your cart is empty", "Add a product before checkout.");
   }
 
   const items = cartProducts.map(({ product, quantity }) => ({

@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import { getProductById, products, type Product } from "@/data/catalog";
 import { calculateTotals, clampQuantity, type DeliveryMethod } from "@/lib/commerce";
 import { readStorage, writeStorage } from "@/lib/storage";
@@ -177,15 +177,13 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   function addToCart(productId: string, quantity = 1) {
     const product = getProductById(productId);
     if (!product || product.stock === 0) {
-      toast.error("Out of stock", { description: "This product is currently unavailable." });
+      notify.error("Out of stock", "This product is currently unavailable.");
       return;
     }
     const current = cart.find((line) => line.productId === productId)?.quantity ?? 0;
     const next = clampQuantity(current + quantity, product.stock);
     if (current === next) {
-      toast.info("Stock limit reached", {
-        description: `Only ${product.stock} units of ${product.name} are available.`,
-      });
+      notify.info("Stock limit reached", `Only ${product.stock} units of ${product.name} are available.`);
       return;
     }
     setCart((lines) =>
@@ -193,9 +191,9 @@ export function ShopProvider({ children }: { children: ReactNode }) {
         ? lines.map((line) => (line.productId === productId ? { ...line, quantity: next } : line))
         : [...lines, { productId, quantity: next }],
     );
-    toast.success("Success", {
-      description: "Product added to cart",
-      action: { label: "View cart", onClick: () => window.location.assign("/cart") },
+    notify.success("Added to cart", `${product.name} is in your cart.`, {
+      label: "View cart",
+      href: "/cart",
     });
   }
 
@@ -211,16 +209,14 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       current.map((line) => (line.productId === productId ? { ...line, quantity: next } : line)),
     );
     if (quantity > product.stock)
-      toast.info("Stock limit reached", {
-        description: `Only ${product.stock} units are available.`,
-      });
-    else toast.success("Success", { description: "Cart updated successfully" });
+      notify.info("Stock limit reached", `Only ${product.stock} units are available.`);
+    else notify.success("Quantity updated", `${product.name} now has ${next} in your cart.`);
   }
 
   function removeFromCart(productId: string) {
     const product = getProductById(productId);
     setCart((current) => current.filter((line) => line.productId !== productId));
-    toast.success("Success", { description: "Removed from cart" });
+    notify.success("Removed from cart", `${product?.name ?? "Item"} was removed from your cart.`);
   }
 
   function clearCart() {
@@ -234,9 +230,8 @@ export function ShopProvider({ children }: { children: ReactNode }) {
     setWishlist((current) =>
       saved ? current.filter((id) => id !== productId) : [...current, productId],
     );
-    toast.success("Success", {
-      description: saved ? "Removed from wishlist" : "Saved to wishlist",
-    });
+    if (saved) notify.info("Removed from wishlist", `${product.name} is no longer saved.`);
+    else notify.success("Saved to wishlist", `${product.name} is saved for later.`);
   }
 
   function placeOrder(
@@ -296,12 +291,12 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   }
   function logout() {
     setUser(null);
-    toast.success("Success", { description: "Signed out successfully" });
+    notify.success("Signed out", "You have been signed out of your account.");
   }
   function updateProfile(profile: UserProfile) {
     setUser(profile);
     setRegisteredProfile(profile);
-    toast.success("Success", { description: "Profile updated successfully" });
+    notify.success("Profile saved", "Your personal details were updated.");
   }
   const addRecentlyViewed = useCallback((productId: string) => {
     setRecentlyViewed((current) =>

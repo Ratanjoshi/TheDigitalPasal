@@ -7,7 +7,7 @@ import { formatNpr } from "@/data/catalog";
 import { calculateTotals, type DeliveryMethod, type PricedItem } from "@/lib/commerce";
 
 export const fieldClass =
-  "mt-2 h-12 w-full rounded-xl border border-input bg-background px-3.5 text-sm outline-none transition placeholder:text-muted-foreground hover:border-primary/30 focus:border-primary focus:ring-4 focus:ring-primary/10";
+  "mt-2 h-12 w-full rounded-xl border border-input bg-background px-3.5 text-sm outline-none transition placeholder:text-muted-foreground hover:border-foreground/30 focus:border-foreground/60";
 
 export function PageHeader({
   title,

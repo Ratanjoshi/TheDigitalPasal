@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import { isValidEmail } from "@/lib/commerce";
 import { writeStorage } from "@/lib/storage";
 
@@ -14,13 +14,13 @@ export function Newsletter() {
     event.preventDefault();
     if (!isValidEmail(email)) {
       setError("Enter a valid email address, such as name@example.com.");
-      toast.error("Please check your email address.");
+      notify.error("Check your email address", "Enter a valid email to subscribe.");
       return;
     }
     writeStorage("tdp-newsletter", { email: email.trim(), subscribedAt: new Date().toISOString() });
     setError("");
     setSubscribed(true);
-    toast.success("Success", { description: "Subscribed successfully" });
+    notify.success("You are subscribed", "Your subscription is saved on this device only.");
   }
 
   return (

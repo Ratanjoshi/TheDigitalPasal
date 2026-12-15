@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 
 import { Facebook, Instagram, Mail, MapPin, Phone, Send, Youtube } from "lucide-react";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import { Field, PageHeader, fieldClass } from "@/components/common/Shared";
 import { isValidEmail, isValidPhone } from "@/lib/commerce";
 import { writeStorage } from "@/lib/storage";
@@ -36,7 +36,7 @@ export function ContactPage() {
     if (Object.keys(next).length) return;
     writeStorage("tdp-last-contact-enquiry", { ...form, createdAt: new Date().toISOString() });
     setForm({ name: "", email: "", phone: "", subject: "General enquiry", message: "" });
-    toast.success("Success", { description: "Message saved successfully" });
+    notify.success("Message saved", "This demo keeps your message in this browser only.");
   }
   return (
     <>

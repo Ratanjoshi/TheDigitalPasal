@@ -128,7 +128,7 @@ export function Header() {
               if (!event.currentTarget.contains(event.relatedTarget)) setSearchActive(false);
             }}
           >
-            <div className="flex h-12 w-full items-center rounded-xl border border-primary/45 bg-background pl-4 pr-1.5 transition focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10">
+            <div className="flex h-12 w-full items-center rounded-xl border border-border bg-background pl-4 pr-1.5 transition focus-within:border-foreground/60">
               <Search className="mr-3 h-4 w-4 shrink-0 text-primary" />
               <input
                 aria-label="Search products"
@@ -203,7 +203,7 @@ export function Header() {
 
         <form
           role="search"
-          className="mx-4 mb-3 flex h-11 items-center rounded-xl border border-primary/45 bg-background py-1 pl-3 pr-1 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 md:hidden"
+          className="mx-4 mb-3 flex h-11 items-center rounded-xl border border-border bg-background py-1 pl-3 pr-1 focus-within:border-foreground/60 md:hidden"
           onSubmit={searchProducts}
         >
           <Search className="h-4 w-4 shrink-0 text-primary" />

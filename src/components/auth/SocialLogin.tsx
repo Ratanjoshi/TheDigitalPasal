@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import { useShop } from "@/context/ShopContext";
 import { isProviderConfigured, loadProvider, signInWith } from "@/lib/socialAuth";
 import { getFirstName } from "@/lib/user";
@@ -17,20 +17,16 @@ export function SocialLogin() {
 
   async function handleGoogle() {
     if (!isProviderConfigured("google")) {
-      toast.info("Google sign-in is not set up yet", {
-        description: "Please sign in with your email for now.",
-      });
+      notify.info("Google sign-in is not set up yet", "Please sign in with your email for now.");
       return;
     }
     try {
       const account = await signInWith("google");
       socialLogin(account);
-      toast.success("Success", {
-        description: `Welcome, ${getFirstName(account.fullName)}.`,
-      });
+      notify.success("Signed in with Google", `Welcome, ${getFirstName(account.fullName)}.`);
       router.push("/");
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Google sign-in failed.");
+      notify.error("Sign-in failed", error instanceof Error ? error.message : "Google sign-in failed.");
     }
   }
 
@@ -39,7 +35,7 @@ export function SocialLogin() {
       <button
         type="button"
         onClick={() => void handleGoogle()}
-        className="group flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-input bg-background text-sm font-bold text-foreground shadow-sm transition hover:-translate-y-0.5 hover:border-primary hover:shadow-card focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15"
+        className="group flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-input bg-background text-sm font-bold text-foreground shadow-sm transition hover:-translate-y-0.5 hover:border-primary hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/30"
       >
         <GoogleIcon />
         Continue with Google

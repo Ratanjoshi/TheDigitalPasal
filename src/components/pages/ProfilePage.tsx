@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Box, ChevronRight, KeyRound, LogOut, Save, Settings, User, UserRound } from "lucide-react";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import { Pagination } from "@/components/common/Pagination";
 import { paginate } from "@/lib/pagination";
 import { useShop, type Order, type UserProfile } from "@/context/ShopContext";
@@ -82,7 +82,7 @@ export function ProfilePage({ tab }: { tab: Tab }) {
       !isValidEmail(profile.email) ||
       !isValidPhone(profile.phone)
     ) {
-      toast.error("Check your name, email and Nepali phone number.");
+      notify.error("Check your details", "Name, email and Nepali phone number need correcting.");
       return;
     }
     updateProfile(profile);
@@ -345,7 +345,7 @@ function SettingsPanel({ email }: { email: string }) {
           aria-checked={updates}
           onClick={() => {
             setUpdates((value) => !value);
-            toast.success("Success", { description: "Preference updated successfully" });
+            notify.success("Preference saved", "Your product update setting was changed.");
           }}
           className={`relative h-7 w-12 shrink-0 rounded-full transition ${updates ? "bg-primary" : "bg-border"}`}
         >
@@ -370,19 +370,19 @@ function PasswordPanel() {
   function submit(event: FormEvent) {
     event.preventDefault();
     if (!form.current) {
-      toast.error("Enter your current demo password.");
+      notify.error("Current password required", "Enter your current demo password to continue.");
       return;
     }
     if (!isValidPassword(form.next)) {
-      toast.error("New password needs 8+ characters, a letter and a number.");
+      notify.error("Weak new password", "Use 8+ characters with a letter and a number.");
       return;
     }
     if (form.next !== form.confirm) {
-      toast.error("New passwords do not match.");
+      notify.error("Passwords do not match", "Re-enter the new password to confirm it.");
       return;
     }
     setForm({ current: "", next: "", confirm: "" });
-    toast.success("Success", { description: "Form submitted successfully" });
+    notify.success("Password form checked", "This demo does not change your password.");
   }
   return (
     <section className="max-w-xl rounded-2xl border border-border p-6 sm:p-8">

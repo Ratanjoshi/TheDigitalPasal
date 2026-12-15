@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, LoaderCircle, LogIn } from "lucide-react";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import { AuthLayout } from "@/components/auth/AuthLayout";
 import { Field, fieldClass } from "@/components/common/Shared";
 import { useShop } from "@/context/ShopContext";
@@ -39,7 +39,7 @@ export function LoginPage() {
     await new Promise((resolve) => setTimeout(resolve, 500));
     login(email.trim(), remember);
     setLoading(false);
-    toast.success("Success", { description: "Signed in successfully" });
+    notify.success("Signed in", "Welcome back to The Digital Pasal.");
     router.push("/");
   }
 

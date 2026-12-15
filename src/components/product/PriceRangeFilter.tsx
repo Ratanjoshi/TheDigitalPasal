@@ -60,7 +60,7 @@ export function PriceRangeFilter({
           <Slider.Thumb
             key={label}
             aria-label={label}
-            className="block h-5 w-5 cursor-grab rounded-full border-[3px] border-primary bg-background shadow-card transition-transform hover:scale-110 focus-visible:ring-4 focus-visible:ring-primary/20 active:cursor-grabbing"
+            className="block h-5 w-5 cursor-grab rounded-full border-[3px] border-primary bg-background shadow-card transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-foreground/30 active:cursor-grabbing"
           />
         ))}
       </Slider.Root>

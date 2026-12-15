@@ -121,7 +121,7 @@ export function ProductListing({
       <form
         role="search"
         onSubmit={submitSearch}
-        className="mx-auto mb-8 flex w-full max-w-2xl items-center rounded-full border border-primary/40 bg-background p-1.5 pl-4 transition focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10"
+        className="mx-auto mb-8 flex w-full max-w-2xl items-center rounded-full border border-border bg-background p-1.5 pl-4 transition focus-within:border-foreground/60"
       >
         <Search className="h-4 w-4 text-primary" />
         <input

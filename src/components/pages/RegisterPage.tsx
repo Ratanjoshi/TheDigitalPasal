@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, LoaderCircle, UserPlus } from "lucide-react";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import { AuthLayout } from "@/components/auth/AuthLayout";
 import { Field, fieldClass } from "@/components/common/Shared";
 import { useShop } from "@/context/ShopContext";
@@ -60,7 +60,7 @@ export function RegisterPage() {
       address: "",
     });
     setLoading(false);
-    toast.success("Success", { description: "Account created successfully" });
+    notify.success("Account created", "Your demo profile is saved in this browser.");
     router.push("/");
   }
 
