@@ -1,0 +1,57 @@
+.textarea-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.textarea-label-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  cursor: pointer;
+}
+
+.textarea-wrapper {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 0.5rem;
+  background-color: #fff;
+  /* height: 38px; */
+  border-radius: 6px;
+}
+
+.textarea-field {
+  flex-grow: 1;
+  border: none;
+  outline: none;
+  font-size: 16px; /* keep >= 16px even when html root is scaled */
+  line-height: 1.4;
+  background-color: white;
+  color: black;
+}
+
+/* .textarea-field:focus {
+  border-color: #374561;
+  box-shadow: 0 0 0 1px #374561;
+} */
+
+.textarea-error-field {
+  border-color: #ef4444;
+}
+
+.textarea-error {
+  font-size: 0.75rem;
+  color: #ef4444;
+}
+
+.textarea-left-section,
+.textarea-right-section {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem;
+  background: #f9fafb;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+}

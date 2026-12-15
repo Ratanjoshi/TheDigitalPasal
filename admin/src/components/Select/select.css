@@ -1,0 +1,19 @@
+/* Legacy layout helpers kept for any remaining class hooks */
+.select-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: auto !important;
+}
+
+.select-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.select-left-section,
+.select-right-section {
+  display: flex;
+  align-items: center;
+  margin: 0 0.5rem;
+}

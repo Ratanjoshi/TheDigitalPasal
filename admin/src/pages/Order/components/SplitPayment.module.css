@@ -1,0 +1,268 @@
+.splitPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.splitHero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.75rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.splitHeroBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.splitHeroLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+.splitHeroValue {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.splitHeroLeft {
+  color: #dc2626;
+}
+
+.splitHeroLeftOk {
+  color: #059669;
+}
+
+.splitProgress {
+  height: 0.35rem;
+  border-radius: 9999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.splitProgressBar {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #3b82f6, #059669);
+  transition: width 0.2s ease;
+}
+
+.splitFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.splitFilterBtn {
+  padding: 0.35rem 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+}
+
+.splitFilterBtnOn {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.splitList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 18rem;
+  overflow-y: auto;
+  padding-right: 0.15rem;
+}
+
+/* Give the open QR panel room so it is not clipped to a blue strip */
+.splitListQrOpen {
+  max-height: min(70vh, 36rem);
+}
+
+.splitRow {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  background: #fff;
+}
+
+.splitRowActive {
+  border-color: #93c5fd;
+  background: #f8fafc;
+}
+
+.splitRowMain {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.65rem;
+}
+
+.splitRowInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.splitRowName {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.splitRowType {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: capitalize;
+}
+
+.splitRowActions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.splitQrBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #475569;
+  cursor: pointer;
+}
+
+.splitQrBtnOn {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.splitAmountWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.splitCurrency {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.splitAmountInput {
+  width: 5.5rem;
+  padding: 0.4rem 0.45rem;
+  border-radius: 0.5rem;
+  border: 1.5px solid #cbd5e1;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.splitAmountInput:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+.splitRestBtn {
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.45rem;
+  border: none;
+  background: #1e3a5f;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.splitRestBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.splitQrPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 0.75rem 1rem;
+  border-top: 1px solid #f1f5f9;
+  background: #f8fafc;
+}
+
+.splitQrImage {
+  width: 220px;
+  height: 220px;
+  max-width: min(100%, 220px);
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0.5rem;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  padding: 0.5rem;
+  display: block;
+}
+
+.splitHint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #64748b;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.splitHintWarn {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #d97706;
+  text-align: center;
+}
+
+.splitReady {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #059669;
+  text-align: center;
+}
+
+.splitEmpty {
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}

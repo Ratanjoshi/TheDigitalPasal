@@ -1,0 +1,59 @@
+{
+  "index.html": {
+    "file": "assets/index-Bgps89sS.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "dynamicImports": [
+      "node_modules/html2canvas/dist/html2canvas.esm.js",
+      "node_modules/dompurify/dist/purify.es.mjs",
+      "node_modules/canvg/lib/index.es.js"
+    ],
+    "css": [
+      "assets/index-CWC1GutO.css"
+    ],
+    "assets": [
+      "assets/beep-BXCTemS2.mp3",
+      "assets/DeleteBeep-BE9VaOuZ.mp3",
+      "assets/qr-code--H2dW1GU.png",
+      "assets/oops-image-rFS4jjSf.png"
+    ]
+  },
+  "node_modules/canvg/lib/index.es.js": {
+    "file": "assets/index.es-YskKkF-2.js",
+    "name": "index.es",
+    "src": "node_modules/canvg/lib/index.es.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  },
+  "node_modules/dompurify/dist/purify.es.mjs": {
+    "file": "assets/purify.es-Csrj9YNg.js",
+    "name": "purify.es",
+    "src": "node_modules/dompurify/dist/purify.es.mjs",
+    "isDynamicEntry": true
+  },
+  "node_modules/html2canvas/dist/html2canvas.esm.js": {
+    "file": "assets/html2canvas.esm-CBrSDip1.js",
+    "name": "html2canvas.esm",
+    "src": "node_modules/html2canvas/dist/html2canvas.esm.js",
+    "isDynamicEntry": true
+  },
+  "src/assets/audio/DeleteBeep.mp3": {
+    "file": "assets/DeleteBeep-BE9VaOuZ.mp3",
+    "src": "src/assets/audio/DeleteBeep.mp3"
+  },
+  "src/assets/audio/beep.mp3": {
+    "file": "assets/beep-BXCTemS2.mp3",
+    "src": "src/assets/audio/beep.mp3"
+  },
+  "src/assets/oops-image.png": {
+    "file": "assets/oops-image-rFS4jjSf.png",
+    "src": "src/assets/oops-image.png"
+  },
+  "src/assets/qr-code.png": {
+    "file": "assets/qr-code--H2dW1GU.png",
+    "src": "src/assets/qr-code.png"
+  }
+}

@@ -1,0 +1,39 @@
+.app-date-range-modal .rdrInputRangeInput {
+  background-color: white !important;
+  color: black !important;
+}
+
+.app-date-range-modal .app-date-range-picker,
+.app-date-range-modal .rdrDateRangeWrapper {
+  width: 100%;
+  max-width: 100%;
+}
+
+.app-date-range-modal .rdrCalendarWrapper {
+  width: 100% !important;
+  max-width: 100%;
+}
+
+.app-date-range-modal .rdrMonths {
+  width: 100%;
+}
+
+.app-date-range-modal .rdrMonth {
+  width: 100% !important;
+  max-width: 100%;
+}
+
+@media (max-width: 1023px) {
+  .app-date-range-modal .rdrDefinedRangesWrapper {
+    display: none;
+  }
+
+  .app-date-range-modal .rdrMonths {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .app-date-range-modal .rdrMonthAndYearWrapper {
+    padding-top: 0;
+  }
+}

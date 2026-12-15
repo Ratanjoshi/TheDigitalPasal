@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="320" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EEF2FB" />
+      <stop offset="1" stop-color="#DCE3F5" />
+    </linearGradient>
+    <linearGradient id="tee" x1="80" y1="60" x2="240" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B5BA9" />
+      <stop offset="1" stop-color="#032768" />
+    </linearGradient>
+    <linearGradient id="shine" x1="120" y1="70" x2="200" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35" />
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="320" height="320" rx="24" fill="url(#bg)" />
+
+  <circle cx="248" cy="78" r="74" fill="#FFFFFF" opacity="0.35" />
+  <circle cx="64" cy="252" r="56" fill="#FFFFFF" opacity="0.25" />
+
+  <g>
+    <path
+      d="M118 78 L142 66 C150 82 170 82 178 66 L202 78 L246 102 C254 106 257 116 252 124 L233 153 C229 159 221 161 215 158 L204 152 V234 C204 246 194 256 182 256 H138 C126 256 116 246 116 234 V152 L105 158 C99 161 91 159 87 153 L68 124 C63 116 66 106 74 102 L118 78 Z"
+      fill="url(#tee)"
+    />
+    <path
+      d="M118 78 L142 66 C150 82 170 82 178 66 L202 78 L246 102 C254 106 257 116 252 124 L233 153 C229 159 221 161 215 158 L204 152 V234 C204 246 194 256 182 256 H138 C126 256 116 246 116 234 V152 L105 158 C99 161 91 159 87 153 L68 124 C63 116 66 106 74 102 L118 78 Z"
+      fill="url(#shine)"
+    />
+    <path
+      d="M142 66 C150 86 170 86 178 66"
+      stroke="#FFFFFF"
+      stroke-opacity="0.55"
+      stroke-width="5"
+      stroke-linecap="round"
+      fill="none"
+    />
+  </g>
+</svg>
